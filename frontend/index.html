@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Internal Job Portal</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+/>
+</head>
+<body>
+
+<header class="topbar">
+  <h1>Internal Job Portal</h1>
+</header>
+
+<main class="page">
+  <h2>Select a Module to Post Jobs</h2>
+  <div class="modules-grid" id="modulesGrid"></div>
+</main>
+
+<script>
+  // Module buttons with icons
+  const modules = [
+    { name: "Platform", icon: "fa-solid fa-server" },
+    { name: "Payroll", icon: "fa-solid fa-money-bill-wave" },
+    { name: "AI", icon: "fa-solid fa-robot" },
+    { name: "Recruitment", icon: "fa-solid fa-user-plus" },
+    { name: "Sales", icon: "fa-solid fa-chart-line" },
+    { name: "Marketing", icon: "fa-solid fa-bullhorn" },
+    { name: "Performance", icon: "fa-solid fa-trophy" },
+    { name: "Time Management", icon: "fa-solid fa-clock" }
+  ];
+
+  const grid = document.getElementById("modulesGrid");
+
+  modules.forEach(mod => {
+    const card = document.createElement("div");
+    card.className = "module-card";
+    card.innerHTML = `
+      <i class="${mod.icon} module-icon"></i>
+      <span class="module-name">${mod.name}</span>
+    `;
+    card.onclick = () => window.location.href = `module.html?department=${encodeURIComponent(mod.name)}`;
+    grid.appendChild(card);
+  });
+</script>
+</body>
+</html>

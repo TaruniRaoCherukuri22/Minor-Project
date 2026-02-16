@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Job</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <button class="ghost-btn" onclick="goBack()">← Back</button>
+  <h1>Create Job Vacancy</h1>
+</header>
+
+<main class="page">
+<form class="job-form" novalidate onsubmit="submitJob(event)">
+
+  <!-- Job Identity -->
+  <section class="form-section">
+    <h2>Job Identity</h2>
+    <div class="field">
+      <label>Job Title – Job Code</label>
+      <input id="jobTitle" placeholder="Senior Backend Engineer – DBX-ENG-1021">
+      <small class="error"></small>
+    </div>
+
+    <div class="field">
+      <label>Department</label>
+      <div class="chip-group" id="departmentChips"></div>
+      <small class="error"></small>
+    </div>
+
+    <div class="field">
+      <label>Business Unit</label>
+      <input id="businessUnit" placeholder="Enterprise Products">
+    </div>
+  </section>
+
+  <!-- Organization & Location -->
+  <section class="form-section">
+    <h2>Organization & Location</h2>
+
+    <div class="field">
+      <label>Location</label>
+      <select id="location"></select>
+      <small class="error"></small>
+    </div>
+
+    <div class="field">
+      <label>L1 Department</label>
+      <select id="l1Department"></select>
+    </div>
+  </section>
+
+  <!-- Employment Details -->
+  <section class="form-section">
+    <h2>Employment Details</h2>
+
+    <div class="field">
+      <label>Employee Type</label>
+      <div class="radio-cards" id="employeeTypes"></div>
+      <small class="error"></small>
+    </div>
+
+    <div class="field inline">
+      <div>
+        <label>Experience (Years)</label>
+        <div class="range">
+          <input id="minExp" type="number" min="0" placeholder="Min">
+          <span>–</span>
+          <input id="maxExp" type="number" min="0" placeholder="Max">
+        </div>
+        <small class="error"></small>
+      </div>
+
+      <div>
+        <label>Expires On</label>
+        <input id="expiryDate" type="date">
+      </div>
+    </div>
+  </section>
+
+  <button class="primary-btn">Publish Job</button>
+</form>
+</main>
+
+<!-- Success Modal & Confetti -->
+<div id="successOverlay" class="overlay hidden">
+  <div class="success-card">
+    <div class="checkmark">✓</div>
+    <h2>Job Published Successfully</h2>
+    <p>Your job posting is now live internally.</p>
+    <button onclick="closeSuccess()" class="primary-btn">Done</button>
+  </div>
+  <canvas id="confetti"></canvas>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
